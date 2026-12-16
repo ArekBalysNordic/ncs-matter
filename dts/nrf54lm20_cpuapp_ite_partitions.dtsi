@@ -1,0 +1,44 @@
+
+/*
+ * Copyright (c) 2026 Nordic Semiconductor ASA
+ *
+ * SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+ */
+​
+&sram_ns {
+	reg = <0xba00 0x73200>;
+	ranges = <0x0 0xba00 0x73200>;
+};
+​
+/delete-node/ &slot0_partition;
+/delete-node/ &dfubank_partition;
+/delete-node/ &storage_partition;
+/delete-node/ &urotstorage_partition;
+​
+&cpuapp_rram {
+	partitions {
+		slot0_partition: partition@23000 {
+			compatible = "zephyr,mapped-partition";
+			label = "image-0";
+			reg = <0x00023000 DT_SIZE_K(1656)>;
+		};
+​
+		dfubank_partition: partition@1c1000 {
+			compatible = "zephyr,mapped-partition";
+			label = "dfubank";
+			reg = <0x001c1000 DT_SIZE_K(128)>;
+		};
+​
+		storage_partition: partition@1e1000 {
+			compatible = "zephyr,mapped-partition";
+			label = "storage";
+			reg = <0x001e1000 DT_SIZE_K(64)>;
+		};
+​
+		urotstorage_partition: partition@1f1000 {
+			compatible = "zephyr,mapped-partition";
+			label = "urotstorage";
+			reg = <0x001f1000 DT_SIZE_K(16)>;
+		};
+	};
+};

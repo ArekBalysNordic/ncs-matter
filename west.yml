@@ -7,18 +7,22 @@ manifest:
       url-base: https://github.com/nrfconnect
     - name: connectedhomeip
       url-base: https://github.com/project-chip
+    - name: tomi-font
+      url-base: https://github.com/tomi-font
+    - name: ArekBalysNordic
+      url-base: https://github.com/ArekBalysNordic
 
   projects:
     - name: nrf
-      remote: ncs
+      remote: tomi-font
       repo-path: sdk-nrf
-      revision: v3.4.2
+      revision: ironside-te_2026.12.00
       import: true
     - name: matter
-      remote: connectedhomeip
+      remote: ArekBalysNordic
       path: modules/lib/matter
       repo-path: connectedhomeip
-      revision: 07453483bb363168e6c9be2cac1dde35c4f2cb48 # v1.7-branch
+      revision: ironside-sync
       submodules:
         - name: nlio
           path: third_party/nlio/repo
