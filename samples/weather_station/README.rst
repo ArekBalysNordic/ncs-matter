@@ -1,4 +1,5 @@
 .. |matter_name| replace:: weather station
+.. |sample_name| replace:: weather_station
 .. |matter_type| replace:: sample
 .. |matter_dks_thread| replace:: ``thingy53/nrf5340/cpuapp`` and ``nrf54l15tag/nrf54l15/cpuapp`` board targets
 .. |matter_dks_wifi| replace:: ``thingy53/nrf5340/cpuapp`` board target with the ``nrf7002eb`` expansion board attached
@@ -222,6 +223,8 @@ Building for the nRF7002 Wi-Fi expansion board
             .. code-block:: console
 
                west build -b thingy53/nrf5340/cpuapp -- -Dweather_station_SHIELD=nrf7002eb -DFILE_SUFFIX=release -DSB_CONFIG_WIFI_NRF70=y
+
+.. include:: /includes/building_and_running/advanced/native_sim.txt
 
 Testing
 *******

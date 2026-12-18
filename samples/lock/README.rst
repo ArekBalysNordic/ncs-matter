@@ -1,4 +1,5 @@
 .. |matter_name| replace:: Door lock
+.. |sample_name| replace:: lock
 .. |matter_type| replace:: sample
 .. |sample path| replace:: :file:`samples/matter/lock`
 
