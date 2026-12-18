@@ -1,3 +1,5 @@
+.. |sample_name| replace:: bridge
+
 .. _matter_bridge_app:
 
 Matter: Bridge

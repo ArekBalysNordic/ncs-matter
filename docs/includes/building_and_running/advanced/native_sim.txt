@@ -1,0 +1,99 @@
+Building and running on native_sim
+----------------------------------
+
+.. toggle::
+
+   You can build and run this |matter_type| on your host machine using the ``native_sim`` board, without any development kit.
+
+   .. note::
+      Currently, only Linux hosts are supported.
+
+   .. important::
+      The ``native_sim`` build is intended for testing purposes only, such as quick checks of the application and cluster logic.
+      It is not a substitute for testing on real hardware.
+
+   To build the |matter_type| for ``native_sim``, use the ``native-sim`` snippet:
+
+   .. code-block:: console
+
+      west build -p -b native_sim/native/64 -- -DSNIPPET=native-sim
+
+   You can then run the application using one of the following approaches:
+
+   * Using the ``west run-native`` command (recommended).
+   * Running the executable manually.
+
+   **Running with the west command**
+
+   Run the application using the ``west run-native`` command:
+
+   .. code-block:: console
+
+      west run-native
+
+   The command looks for the application binary in the :file:`build` directory.
+   If you built the application in a different directory using the ``west build -d`` option, provide the same directory to the ``west run-native -d`` option:
+
+   .. code-block:: console
+
+      west run-native -d build_native
+
+   If the binary is not present in the build directory, the command shows an error message and exits.
+
+   The command runs the application in the isolated ``matter-app`` network namespace, so that the application does not use the network interfaces of the host.
+   To create the namespace, the command uses ``sudo`` and asks for your password if needed.
+   Press ``Ctrl+C`` to stop the application.
+   The command deletes the namespace when the application exits.
+   Use the following options to change this behavior:
+
+   * ``--no-netns`` - runs the application directly on the host network.
+   * ``--teardown`` - deletes the ``matter-app`` network namespace left over after an abnormal exit, for example when the process was killed.
+   * ``-- <arguments>`` - passes the arguments that follow to the ``native_sim`` application,
+     For example ``west run-native -- -attach_uart``.
+
+   **Running the executable manually**
+
+   The build creates the :file:`zephyr.exe` executable in the :file:`build/app_name/zephyr/` directory, where ``app_name`` is the name of the sample.
+   You can run it without the west command.
+   The application stores its simulated flash in the file passed with the ``-flash`` option.
+   Delete this file to restore the factory settings of the simulated device.
+
+   1. Run the executable on the host network:
+
+      .. parsed-literal::
+         :class: highlight
+
+         ./build/|sample_name|/zephyr/zephyr.exe -flash=build/|sample_name|/zephyr/flash.bin
+
+      In this mode, the application uses all network interfaces of the host.
+
+   #. Optionally, to isolate the application from the network interfaces of the host, create a network namespace with a virtual Ethernet pair, and run the executable in it:
+
+      .. code-block:: console
+
+         sudo ip netns add matter-app
+         sudo ip link add veth-app type veth peer name veth-br
+         sudo ip link set veth-app netns matter-app
+         sudo sysctl -qw net.ipv6.conf.veth-br.disable_ipv6=0 net.ipv6.conf.veth-br.accept_dad=0
+         sudo ip addr add 10.10.10.1/24 dev veth-br
+         sudo ip -6 addr add fd00:0:1:1::1/64 dev veth-br nodad
+         sudo ip link set veth-br up
+         sudo ip netns exec matter-app sysctl -qw net.ipv6.conf.veth-app.disable_ipv6=0 net.ipv6.conf.veth-app.accept_dad=0
+         sudo ip netns exec matter-app ip addr add 10.10.10.2/24 dev veth-app
+         sudo ip netns exec matter-app ip -6 addr add fd00:0:1:1::2/64 dev veth-app nodad
+         sudo ip netns exec matter-app ip link set veth-app up
+         sudo ip netns exec matter-app ip link set lo up
+         sudo ip netns exec matter-app setpriv --reuid $(id -u) --regid $(id -g) --init-groups ./build/*app_name*/zephyr/zephyr.exe -flash=build/*app_name*/zephyr/flash.bin
+
+      The ``sysctl`` and ``nodad`` settings disable IPv6 Duplicate Address Detection, which would otherwise delay the first mDNS advertisements of the application.
+      Run the CHIP Tool on the host over the ``veth-br`` interface, or inside the namespace using the ``sudo ip netns exec matter-app chip-tool`` command.
+
+      When you stop the application, delete the namespace together with the virtual Ethernet pair:
+
+      .. code-block:: console
+
+         sudo ip netns delete matter-app
+
+   After the application starts, the shell and the logs are available in the terminal where you ran the command.
+   When the shell is configured to use a separate PTY, the application prints the path to the PTY device that you can attach to using a terminal program, for example ``screen``.
+   From this point you can use :ref:`ug_matter_gs_tools_chip` to commission and control the simulated device.

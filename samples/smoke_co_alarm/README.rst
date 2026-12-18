@@ -1,4 +1,5 @@
 .. |matter_name| replace:: Smoke CO Alarm
+.. |sample_name| replace:: smoke_co_alarm
 .. |matter_type| replace:: sample
 .. |matter_dks_thread| replace:: ``nrf52840dk/nrf52840``, ``nrf5340dk/nrf5340/cpuapp``, ``nrf54l15dk/nrf54l15/cpuapp``, ``nrf54lm20dk/nrf54lm20b/cpuapp``, ``nrf54lm20dk/nrf54lm20a/cpuapp``, and ``nrf54lc10dk/nrf54lc10a/cpuapp`` board targets
 .. |matter_dks_internal| replace:: nRF54LM20 DK
@@ -158,6 +159,12 @@ Building and running
 .. include:: /includes/building_and_running/intro.txt
 
 |matter_ble_advertising_auto|
+
+Advanced building options
+=========================
+
+.. include:: /includes/building_and_running/advanced/intro.txt
+.. include:: /includes/building_and_running/advanced/native_sim.txt
 
 Testing
 *******
