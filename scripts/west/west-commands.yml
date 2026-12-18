@@ -25,3 +25,8 @@ west-commands:
           - name: zap-sync
             class: ZapSync
             help: Synchronize the ZAP and zcl.json files with the Matter SDK
+    - file: scripts/west/run_native.py
+      commands:
+          - name: run-native
+            class: RunNative
+            help: Run a Matter application built for native_sim
